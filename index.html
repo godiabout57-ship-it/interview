@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madani - Cinematic Apparel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-logo">MADANI</div>
+        <div class="loader-line"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="logo artistic-logo">
+            <span class="gradient-text">MADANI</span>
+            <span class="shop-tag">SHOP</span>
+        </div>
+        
+        <div class="nav-center">
+            <div class="search-box">
+                <input type="text" placeholder="ابحث عن الملابس..." id="search-input" autocomplete="off">
+                <button id="search-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <div class="search-suggestions" id="search-suggestions">
+                    <!-- Suggestions go here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <!-- Theme Toggle -->
+            <button class="theme-toggle-btn" id="theme-btn" title="تبديل الإضاءة">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+            <a href="admin.html" title="الإدارة">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </a>
+            <!-- Wishlist Button -->
+            <button class="wishlist-btn-nav" id="wishlist-btn" title="المفضلة">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-top:2px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span id="wishlist-count" class="cart-count">0</span>
+            </button>
+            <button id="cart-btn" class="icon-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <span class="badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Side Drawer Cart -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="side-drawer" id="side-drawer">
+        <div class="drawer-header">
+            <h2>سلة التسوق</h2>
+            <button id="close-drawer" class="icon-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="drawer-body" id="cart-items">
+            <!-- Items injected by JS -->
+            <div class="empty-cart">السلة فارغة حالياً</div>
+        </div>
+        <div class="drawer-footer">
+            <div class="total-row">
+                <span>المجموع:</span>
+                <span id="cart-total">0 د.ج</span>
+            </div>
+            <button class="checkout-btn">إتمام الدفع</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Drawer -->
+    <div class="wishlist-drawer glass-effect" id="wishlist-drawer">
+        <div class="drawer-header">
+            <h2>المفضلة</h2>
+            <button class="close-drawer" id="close-wishlist">&times;</button>
+        </div>
+        <div class="wishlist-items" id="wishlist-items">
+            <!-- Items injected by JS -->
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <main class="hero" id="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-content">
+            <div class="text-content">
+                <h1 id="product-title" class="reveal-text">تيشيرت أسود</h1>
+                <p id="product-desc" class="reveal-text delay-1">يجمع بين الأناقة والغموض بتصميم راقي جداً.</p>
+                <div class="action-area reveal-text delay-2">
+                    <span class="price" id="product-price">2500 د.ج</span>
+                    <button class="primary-btn hover-effect" id="add-to-cart-hero">
+                        <span class="btn-text">إضافة للسلة</span>
+                        <div class="btn-bg"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="visual-content">
+                <button class="slider-nav prev" id="slider-prev">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+                <div class="product-showcase">
+                    <img src="" alt="Product" id="product-img" class="floating-item spin-in">
+                    <div class="product-shadow"></div>
+                </div>
+                <button class="slider-nav next" id="slider-next">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>اكتشف المزيد</span>
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Normal Products Section -->
+    <section class="collection" id="collection">
+        <h2 class="section-title">تصفّح التشكيلة الكاملة</h2>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="tshirts">تيشيرتات</button>
+            <button class="filter-btn" data-filter="hoodies">هودي</button>
+            <button class="filter-btn" data-filter="pants">بناطيل</button>
+        </div>
+        <div class="grid-container" id="products-grid">
+            <!-- Grid injected by JS -->
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal-overlay" id="checkout-modal">
+        <div class="checkout-modal-content glass-effect">
+            <button class="close-modal-btn" id="close-checkout">&times;</button>
+            <h2>إتمام الدفع</h2>
+            <p class="checkout-sub">اختر وسيلة الدفع التي تناسبك لإتمام طلبك</p>
+
+            <div class="payment-methods">
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="baridimob" checked>
+                    <div class="option-content">
+                        <img src="https://logolook.net/wp-content/uploads/2024/02/BaridiMob-Logo.png" alt="BaridiMob">
+                        <span>بريدي موب (BaridiMob) أو الذهبية</span>
+                    </div>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="card">
+                    <div class="option-content">
+                        <div class="card-icons">
+                            <span class="visa">Visa</span>
+                            <span class="mc">MasterCard</span>
+                        </div>
+                        <span>البطاقة البنكية</span>
+                    </div>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="cod">
+                    <div class="option-content">
+                        <span class="cod-icon">🚚</span>
+                        <span>الدفع عند الاستلام</span>
+                    </div>
+                </label>
+            </div>
+
+            <form id="checkout-form" class="checkout-form">
+                <div class="form-group">
+                    <input type="text" placeholder="الاسم الكامل" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="رقم الهاتف" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="العنوان الواضح للتوصل" required>
+                </div>
+                
+                
+                <div class="promo-box">
+                    <input type="text" id="promo-code-input" placeholder="هل لديك كود خصم؟">
+                    <button type="button" id="apply-promo-btn">تطبيق</button>
+                </div>
+
+                <div class="order-summary">
+                    <span>المبلغ النهائي:</span>
+                    <span id="final-total">0 د.ج</span>
+                </div>
+
+                <button type="submit" class="submit-order-btn hover-effect">
+                    <span class="btn-text">تأكيد الطلب الآن</span>
+                    <div class="btn-bg"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="auth-modal-overlay quick-view-overlay" id="quick-view-modal">
+        <div class="auth-modal-content glass-effect" style="max-width: 600px; display:flex; flex-direction:column; align-items:center;">
+            <button class="close-modal-btn" id="close-qv-modal">&times;</button>
+            <div id="qv-content" style="width: 100%;">
+                
+                <!-- Main Image with Magnifier -->
+                <div class="img-magnifier-container" style="background: #f8f8f8; border-radius: 15px; padding: 20px; margin-bottom: 15px;">
+                    <img id="qv-img" src="" alt="Product" style="width:200px; height:200px; object-fit:contain; display:block; margin: 0 auto; cursor:crosshair;">
+                    <div class="img-magnifier-glass" id="qv-magnifier"></div>
+                </div>
+                
+                <!-- Thumbnails Gallery -->
+                <div class="qv-gallery" id="qv-gallery" style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+                    <!-- Thumbs injected via JS -->
+                </div>
+
+                <h2 id="qv-title" style="margin-bottom: 5px;">اسم المنتج</h2>
+                <p id="qv-desc" style="color: #666; font-size: 0.95rem; margin-bottom: 15px;">وصف المنتج الخلاب الذي يبرز جمالياته العالية ومكوناته الفاخرة.</p>
+                <p id="qv-price" style="font-size:1.4rem; font-weight:bold; color:#1a1a1a; margin-bottom: 20px;"></p>
+                
+                <h4 style="margin-bottom: 10px;">اختر المقاس:</h4>
+                <div class="size-selector" id="qv-sizes">
+                    <button class="size-btn" data-multiplier="1">S</button>
+                    <button class="size-btn active" data-multiplier="1">M</button>
+                    <button class="size-btn" data-multiplier="1.1">L</button>
+                    <button class="size-btn" data-multiplier="1.2">XL</button>
+                </div>
+                <div style="font-size:0.85rem; color:#888; margin-bottom: 20px;">المقاسات الكبيرة (L, XL) قد تخضع لزيادة بسيطة في السعر.</div>
+                
+                <div class="quick-view-opts">
+                    <button id="qv-add-btn" class="submit-order-btn hover-effect qv-add-btn">
+                        <span class="btn-text">أضف للسلة الآن</span>
+                        <div class="btn-bg"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Auth Modal (Instead of prompt) -->
+    <div class="auth-modal-overlay" id="auth-modal">
+        <div class="auth-modal-content glass-effect">
+            <button class="close-modal-btn" id="close-auth-modal">&times;</button>
+            <h2>تسجيل الدخول للإدارة</h2>
+            <p>الرجاء إدخال رمز المشرف للوصول إلى لوحة التحكم.</p>
+            <input type="password" id="admin-password-input" placeholder="أدخل الرمز هنا (1962684120112026)">
+            <button id="verify-admin-btn" class="submit-order-btn hover-effect">
+                <span class="btn-text">دخول</span>
+                <div class="btn-bg"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications (Instead of alert) -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/21300000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D9%85%D8%AF%D9%86%D9%8A%20%D8%B4%D9%88%D8%A8" target="_blank" class="whatsapp-float">
+        ✆
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">MADANI</div>
+        <p>© 2026 جميع الحقوق محفوظة لمحلات مدني.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
